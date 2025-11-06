@@ -82,7 +82,7 @@ const fetchDataFromPHP = async () => {
   errorMsg.value = ''
   try {
     // 发送 GET 请求到 PHP 接口（替换为你的 PHP 文件地址）
-    const response = await axios.get('/adminapi/whatsapp/getPageData')
+    const response = await axios.get('http://127.0.0.1:9999/adminapi/whatsapp.whatsapp/getAllData')
     const res = response.data
 
     if (res.code === 200) {
@@ -103,8 +103,7 @@ const { pager, getLists, resetPage, resetParams } = usePaging({
 })
 onActivated(() => {
     getLists()
-    fetchDataFromPHP()
 })
-
+fetchDataFromPHP()
 getLists()
 </script>
