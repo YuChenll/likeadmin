@@ -16,39 +16,29 @@
                 </el-form-item>
             </el-form>
         </el-card>
-        <!-- <el-card class="!border-none mt-4" shadow="never">
-            <el-table size="large" v-loading="pager.loading" :data="pager.lists">
-                <el-table-column label="头像" min-width="100">
-                    <template #default="{ row }">
-                        <el-avatar :src="row.avatar" :size="50" />
-                    </template>
-</el-table-column>
-<el-table-column label="昵称" prop="nickname" min-width="100" />
-<el-table-column label="账号" prop="account" min-width="120" />
-<el-table-column label="手机号码" prop="mobile" min-width="100" />
-<el-table-column label="注册来源" prop="channel" min-width="100" />
-<el-table-column label="注册时间" prop="create_time" min-width="120" />
-<el-table-column label="操作" width="120" fixed="right">
-    <template #default="{ row }">
-                        <el-button v-perms="['user.user/detail']" type="primary" link>
-                            <router-link
-                                :to="{
-                                    path: getRoutePath('user.user/detail'),
-                                    query: {
-                                        id: row.id
-                                    }
-                                }"
-                            >
-                                详情
-                            </router-link>
-                        </el-button>
-                    </template>
-</el-table-column>
-</el-table>
-<div class="flex justify-end mt-4">
-    <pagination v-model="pager" @change="getLists" />
-</div>
-</el-card> -->
+        <el-table :data="tableData" stripe style="width: 100%" :empty-text="errorMsg || '暂无数据'">
+            <!-- 序号列（自增） -->
+            <el-table-column label="序号" type="index" width="200"></el-table-column>
+
+            <!-- 数据列：绑定字段名，配置表头、宽度、对齐方式 -->
+            <el-table-column label="店铺ID" prop="shop_id" width="400"></el-table-column>
+
+            <el-table-column label="地址" prop="url_address" min-width="200"></el-table-column>
+
+            <el-table-column label="创建时间" prop="create_time" width="200"></el-table-column>
+
+            <el-table-column label="修改时间" prop="update_time" width="200"></el-table-column>
+
+            <!-- 操作列（可选：编辑、删除等） -->
+            <!-- <el-table-column label="操作" width="150">
+                <template #default="scope">
+                    <el-button size="mini" type="text" @click="handleEdit(scope.row)">编辑</el-button>
+                    <el-button size="mini" type="text" text-color="#ff4d4f"
+                        @click="handleDelete(scope.row)">删除</el-button>
+                </template>
+            </el-table-column> -->
+        </el-table>
+
     </div>
 </template>
 <script lang="ts" setup name="consumerLists">
@@ -73,14 +63,10 @@ const fetchDataFromPHP = async () => {
     errorMsg.value = ''
     try {
         // 发送 GET 请求到 PHP 接口（替换为你的 PHP 文件地址）
-        const response = await request.get({url:'/whatsapp.whatsapp/getAllData'})
-        const res = response.data
+        const res = await request.get({ url: '/whatsapp.whatsapp/getAllData' })
+        console.log(res)
 
-        if (res.code === 200) {
-            tableData.value = res.data // 保存数据到响应式变量
-        } else {
-            errorMsg.value = res.msg // 显示错误信息
-        }
+        tableData.value = res // 保存数据到响应式变量
     } catch (error) {
         errorMsg.value = '接口请求失败，请检查网络或 PHP 脚本'
     } finally {
