@@ -14,11 +14,13 @@ class WhatsappController extends BaseAdminController
      */
     public function getAllData()
     {
-        echo "路由进入";
+        // echo "路由进入";
         // 调用列表类的 lists() 方法，获取所有数据
         $allData = (new WhatsappLists())->lists();
         
         // 返回成功响应：提示文案 + 所有数据
         return $this->success('查询所有数据成功', $allData);
     }
+
+    
 }
