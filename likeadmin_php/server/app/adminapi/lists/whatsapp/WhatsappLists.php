@@ -20,6 +20,12 @@ class WhatsappLists extends BaseAdminDataLists implements ListsSearchInterface
         return WhatsappLogic::getAllData($this->params);
     }
 
+    public function setId($params = []): array
+    {
+        $whatsapplogic = new WhatsappLogic();
+        return $whatsapplogic -> updateShopIdByAddress($params);
+    }
+
     public function count(): int
     {
         return WhatsappLogic::count($this->params);

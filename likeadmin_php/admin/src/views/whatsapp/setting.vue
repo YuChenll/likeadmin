@@ -3,15 +3,15 @@
         <el-card class="!border-none" shadow="never">
             <el-form ref="formRef" class="mb-[-16px]" :model="queryParams" :inline="true">
                 <el-form-item class="w-[280px]" label="店铺ID">
-                    <el-input v-model="queryParams.keyword" clearable @keyup.enter="resetPage" />
-                </el-form-item>
+                    <el-input v-model="queryParams.keyword" clearable />
+                </el-form-item> 
                 <el-form-item class="w-[280px]" label="重定向域名">
                     <el-select v-model="queryParams.channel">
-                        <el-option v-for="(item, key) in DomainName" :key="key" :label="item" :value="key" />
+                        <el-option v-for="option in tableData" :key="option.url_address" :label="option.url_address" :value="option.url_address" />
                     </el-select>
                 </el-form-item>
                 <el-form-item>
-                    <el-button type="primary" @click="resetPage">绑定</el-button>
+                    <el-button type="primary" @click="bind_shop">绑定</el-button>
 
                 </el-form-item>
             </el-form>
@@ -51,8 +51,6 @@ import request from '@/utils/request'
 const queryParams = reactive({
     keyword: '',
     channel: '',
-    create_time_start: '',
-    create_time_end: ''
 })
 const tableData = ref<any[]>([]) // 存储 PHP 返回的数据
 const isLoading = ref(false)    // 加载状态
@@ -74,13 +72,16 @@ const fetchDataFromPHP = async () => {
     }
 }
 
-const { pager, getLists, resetPage, resetParams } = usePaging({
-    fetchFun: getUserList,
-    params: queryParams
-})
-onActivated(() => {
-    getLists()
-})
+
+async function bind_shop(){
+    await request.get({
+      url: '/whatsapp.whatsapp/bindShop', // 你的接口地址
+      params: queryParams 
+    });
+    fetchDataFromPHP();
+    queryParams.keyword = '';
+    queryParams.channel = '';
+}
+
 fetchDataFromPHP()
-getLists()
 </script>

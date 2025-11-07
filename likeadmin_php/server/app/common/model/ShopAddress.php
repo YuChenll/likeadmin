@@ -1,7 +1,8 @@
 <?php
 namespace app\common\model; // 替换为实际模块命名空间
 
-use app\common\model\BaseModel; // 若继承框架基础模型
+use app\common\model\BaseModel;
+use DateTime;// 若继承框架基础模型
 
 class ShopAddress extends BaseModel
 {
@@ -16,4 +17,17 @@ class ShopAddress extends BaseModel
             $query->where('address', 'like', "%{$value}%");
         }
     }
+
+    public function updateShopIdByAddress(string $address, string $shopId)
+    {
+        // date_default_timezone_set('Asia/Shanghai');
+        // $currentTime = date('Y-m-d H:i:s', time());
+        // 执行 UPDATE 语句：WHERE address = $address，SET shop_id = $shopId
+        return $this->where('url_address', $address)
+            ->update([
+                'shop_id' => $shopId,
+                // 'update_time' => $currentTime
+            ]); // 返回受影响的行数（0 表示未匹配到数据，>0 表示修改成功）
+    }
+
 }
